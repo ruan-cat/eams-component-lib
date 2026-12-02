@@ -17,7 +17,7 @@
 
 **核心发现（最终裁决）：脏补丁治的都是症状；真根因三处——Nuxt 4.6 buildDir 迁移（F50）、Vite 8 rolldown 对原生 addon 的优化崩溃（oxide）、element-plus 外部化 + popper alias 闭包缺包——各以一项精确配置根治（buildDir / 双 exclude / 条件准入 inline 全 UI 链），并以 overrides dedupe 源头消多版本 symlink。** 中间态曾写「零 overrides、~80 行」，后由 §12.2 订正；最终配方以 §0.5 为准，通道误归因教训见 §18。
 
-> **阅读指南（2026-11-14 补）**：现行态以 §0.5 配方 + §14/§15 上线与复核 + §17 通道裁决 + §19 traceInclude/oxide 裁决为准。§11–§13 为历史中间态（含两包 inline 等不完全 hack、「上游阻塞」结论），保留作反面教材，**不得作现行态引用**；`docs/prompts/index.md:364` 引用的两包 inline snippet 同属中间态，现行配置以 `nuxt.config.ts:91-124` 为准。
+> **阅读指南（2026-11-14 补，2026-12-02 再补）**：现行态以 §0.5 配方 + §14/§15 上线与复核 + §17 通道裁决 + §19 traceInclude/oxide 裁决为准。§0.5「部署铁律」第 1、3、4 条已被 §17 作废，正文保留是为了能看到坑，不能当现行操作。§11–§13 为历史中间态（含两包 inline 等不完全 hack、「上游阻塞」结论），保留作反面教材，**不得作现行态引用**；`docs/prompts/index.md:364` 引用的两包 inline snippet 同属中间态，现行配置以 `nuxt.config.ts:91-124` 为准。§20 起是 SmallAliceWeb 迁移日志，不改 eams 生产裁决。
 
 ## 0.5 核心落地经验（可直接复用到其他 shadcn-docs-nuxt / Nuxt 项目）
 
@@ -40,6 +40,8 @@
 2. **hoist 是反模式**（nuxt#13644 破坏 NFT 追踪）；不要靠 shamefully-hoist/node-linker=hoisted 修闭包。
 3. **每次 push main 触发 Vercel Git 自动生产部署**，会覆盖手动 promote；上线 Nuxt4 前须暂停 Git 自动部署（`vercel git disconnect`）改走 CI prebuilt。
 4. 恢复生产保活：`vercel promote <Nuxt3良好部署URL> --yes`。
+
+> **2026-12-02 订正**：部署铁律第 1、3、4 条已被 §17 的 B 对照实验作废。Vercel 现行通道是 Git-integration 云端自建。第 1 条只对「把 Windows 本地产物直接上传到 Linux」成立，不能泛化成云端自建失败。第 2 条 hoist 反模式仍然有效。SmallAliceWeb 生产是 Cloudflare Worker，不执行上述 Vercel 操作。配置表要和 §19.3 一起读：`nitro.externals.inline` 是条件准入，不是无条件默认全表。
 
 ## 1. 升级前后版本矩阵
 
@@ -401,3 +403,94 @@ Nuxt4 依赖升级与本地验收**已完成**；Vercel 上线的剩余阻塞是
 
 - 技能 `dependency-triage.md` §6.3（2026-09-05 实机证伪）、SKILL.md 事故 #22；CHANGELOG `213d8d5`（inline 替换 trace:false）；eams `nuxt.config.ts:122`（现状无 traceInclude）。
 - memorix #6270（traceInclude 作废专条）；报告 §12.2/§14/§17/§18。
+
+## 20. SmallAliceWeb 迁移开工（2026-12-02）
+
+本节只记录 `D:\code\ruan-cat\SmallAliceWeb` 的 `packages/ai-vue-doc`。eams 生产裁决停在 §19。这里的状态是取证，不是升级完成。
+
+### 20.1 范围和通道
+
+- 目标包：`packages/ai-vue-doc`。
+- 开工时仓库里还没有本包自己的 Worker。`drill.ruan-cat.com` 与 `small-alice-web.ruan-cat.com` 仍是 VitePress Worker `small-alice-web-docs`，不能拿来验收本包。
+- 2026-12-02 晚间已单独发布 Worker `small-alice-ai-vue-doc`，域名 `https://ai-vue-doc.ruan-cat.com`。不走 Vercel，不新建 prebuilt 工作流。
+- `packages/ai-rag-api` 已经是独立 API。文档站运行时保持 Nuxt 官方 nitropack 2 / h3 v1。不把 nitro 3 / h3 v2 塞进 docs。
+- 迭代记录继续写本节。不另建 OpenSpec change，不另建 `agent-progress.md`。
+
+### 20.2 当场核实的基线
+
+|                            项                             |                          现状                           |                证据                |
+| :-------------------------------------------------------: | :-----------------------------------------------------: | :--------------------------------: |
+|                           nuxt                            |                        `^3.21.2`                        | `packages/ai-vue-doc/package.json` |
+|                     shadcn-docs-nuxt                      |                         `1.1.9`                         |                同上                |
+|                          content                          |             `@ztl-uwu/nuxt-content@2.13.9`              |                同上                |
+|                        h3 直接依赖                        |                        `1.15.11`                        |                同上                |
+|                       element-plus                        |           `^2.14.9`，运行时只在客户端插件注册           |   `plugins/ai-vue.client.ts:4-5`   |
+|                          popper                           |             `npm:@sxzz/popperjs-es@^2.11.7`             |                同上                |
+| 根 `pnpm.overrides` / `packageExtensions` / content patch |           写在根 `package.json` 的 `pnpm` 段            |          pnpm 12 不读这块          |
+|              workspace `patchedDependencies`              |               只有 `emf-converter@2.0.2`                |       `pnpm-workspace.yaml`        |
+|                       content patch                       | 键 `@ztl-uwu/nuxt-content@2.13.9` 只在根 `package.json` |    未进入 workspace，当前不生效    |
+
+`memorix memory detail` 已复核 #6275、#6279、#6269。`memorix context --cwd SmallAliceWeb` 约 159 秒后无输出、退出码 1，不再重跑同一条。开工卡 #6332 在删除交接目录前已经读完。交接目录 `D:\code\ruan-cat\_handoff-2026-11-14` 已删除。
+
+### 20.3 动手前就固定的边界
+
+1. 先把仍然需要的 pnpm 设置写进 `pnpm-workspace.yaml`，再用 lockfile 和物理树证明生效。
+2. `nuxt-og-image@5.1.9` 是 Nuxt 3 钉版。走 Nuxt 4 时不把这颗钉迁移过去。
+3. content patch 钉死 2.13.9。内容包要升级时，patch 键和补丁正文一起重做，不能沿用旧键假装还生效。
+4. element-plus 的 `externals.inline` 等 exact error 再准入，不先抄全表。
+5. 禁止项：traceInclude、把 `trace: false` 当成 Nuxt 4 的修法、hoist、广谱 inline、Vercel prebuilt、`vercel git disconnect`。现有 win32 `trace: false` 是 #11 OOM 的有意守卫，删它之前要先有 Windows 堆测量，不能为了“对齐配方”先删。
+
+### 20.4 通道：生产页面不是这个 Nuxt 包
+
+根脚本 `pnpm run build` 是 `turbo run //#docs:build:run`，任务本体是 `vitepress build docs`。`turbo.json` 里 `//#docs:build:run` 的 `dependsOn` 含 `^build`，所以会先跑各包的 `build`，其中包括 `ai-vue-doc` 的 `nuxt build`。Worker `small-alice-web-docs` 的资源目录是 `docs/.vitepress/dist`（`wrangler.docs.jsonc`）。`ai-vue-doc` 的 `.output` 不上传。CI 在 VitePress 构建之后检查 `packages/ai-vue-doc/.output/server/index.mjs` 能否启动。`nuxt.config.ts` 自己的注释也写了：`.output` 只是构建门禁。
+
+因此本包升级的线上验收不能看 `drill.ruan-cat.com` 的页面皮。那个域名现在是 VitePress。Nuxt 文档站的验收是 CI 产物启动和内容断言。
+
+### 20.5 已复核的配置事实
+
+- 包内没有 `app/`、`layouts/`、`server/`。Nuxt 4 布局迁移还没做。
+- `nuxt.config.ts` 没有 `buildDir`、`compatibilityDate`、`ogImage`。win32 把 `nitro.externals.trace` 设为 `false`，注释写明是 OOM 守卫，并且已经拒绝过 `traceInclude: ["sharp"]`。
+- content patch 只改 fork 前缀：`@nuxt/content >` 换成 `@ztl-uwu/nuxt-content >`。lockfile 的 `patchedDependencies` 只有 `emf-converter@2.0.2`。
+- `ai-rag-api` 直接依赖 `nitro@3.0.260610-beta`，没有直接声明 `h3`。
+- element-plus 的服务端闭包不能按 eams 的 SSR 表格照抄。本仓只在 `.client` 插件里 `vueApp.use(ElementPlus)`。inline 仍等 exact error。
+
+### 20.6 配方锁定
+
+磁盘上 `init-shadcn-docs-nuxt` 两份副本都是 **1.9.3**，`SKILL.md` 与 `nuxt4-upgrade.md` 各自 SHA256 一致。目标矩阵以 `nuxt4-upgrade.md` §1 为准，不从报告 §11–§14 拿版本。
+
+|          包           |                     目标                      |
+| :-------------------: | :-------------------------------------------: |
+|         nuxt          |                   `^4.6.4`                    |
+|   shadcn-docs-nuxt    |                   `^1.2.2`                    |
+| @ztl-uwu/nuxt-content |                   `^2.14.1`                   |
+|       nitropack       | 内置 Nitro 2，本仓接受 `2.14.0`，不升 Nitro 3 |
+|          h3           |           `^1.15.11`（只放文档站）            |
+|   vue / vue-router    |             `^3.5.44` / `^5.4.0`              |
+
+本仓还没满足 element-plus `externals.inline` 的入场条件：没有 Nitro 闭包 `ERR_MODULE_NOT_FOUND`。清单留在技能 §6，不预写进 `nuxt.config.ts`。`ogImage` 保持关闭，不迁移 `nuxt-og-image@5.1.9`。`compatibilityDate` 若要写，只用文档站字符串 `"2025-05-13"`，不改 API 的 `2024-09-19` 契约。布局迁移是把现有 `pages/`、`plugins/`、`assets/`、`components/`、`app.config.ts` 移进 `app/`。
+
+### 20.7 状态
+
+喜鹊长调研没有产物。`Start-Process` 那次退出码被收成 0，但 stdout 是空的。改成直接调用之后跑了约 170 秒，退出码 1，stdout 仍是空的，`research-notes.md` 没写出来。同一条调研不再重跑。
+
+eams 活配置 `packages/vue-element-cui-nuxt/nuxt.config.ts` 已直接读过：`buildDir: ".nuxt"`、`compatibilityDate: "2025-05-13"`、`ogImage.enabled: false`、oxide 双 exclude，以及一整段 `nitro.externals.inline`。同文件还有 `nitro.vercel` 和 `/_ipx` 重定向，这两段属于 Vercel，不搬进 Cloudflare。本仓在出现闭包缺包之前，不预写那段 inline。
+
+2026-12-02 晚间开始改 `packages/ai-vue-doc`。`pages/`、`plugins/`、`assets/`、`components/`、`app.config.ts` 已移入 `app/`。直接依赖为 `nuxt@4.6.4`、`shadcn-docs-nuxt@1.2.2`、`@ztl-uwu/nuxt-content@2.14.1`、`h3@1.15.11`、`vue-router@5.6.0`。
+
+`pnpm --filter @ruan-cat-drill-doc/ai-vue-doc run build` 退出码 0，41.2 秒。构建横幅：`Nuxt 4.6.4 (with Nitro 2.14.0, Vite 8.4.0 and Vue 3.5.46)`。文档包接受 `nitropack@2.14.0`，大版本仍是 Nitro 2，不升 Nitro 3，也不再追 `2.13.6`。`.output/nitro.json` 里的 `2.13.6` 字段不作为验收口径。
+
+依赖树：`ai-vue-doc` 只有 `h3@1.15.11`，Nitro 实现是 `nitropack@2.14.0`。`ai-rag-api` 单独是 `nitro@3.0.260610-beta` 加 `h3@2.0.1-rc.22`。两棵树没有串。
+
+`nitro:bundled:cache:content` 在产物 `nitro.mjs` 中有 6 处。浏览器打开 `http://127.0.0.1:3217`：首页标题 `AI 对话组件 - AI Vue`，正文有一级标题；主题从 `light` / `rgb(255, 255, 255)` 切到 `dark` / `rgb(2, 8, 23)`，Vue 应用已挂载；侧栏进入 `/components`；搜索 `AiChat` 能滤出文档条目；`/components/ai-chat` 点击建议问题后出现用户消息和 `这是本地 mock 回复：这一页在讲什么`。`/_nuxt/` 资源没有空响应。
+
+dev 冷启动：`nuxt dev --port 3218 --host 127.0.0.1`，横幅同样是 `Nuxt 4.6.4 (with Nitro 2.14.0, Vite 8.4.0 and Vue 3.5.46)`，11.2 秒就绪。`http://127.0.0.1:3218/` 返回 200，标题 `AI 对话组件 - AI Vue`，正文含一级标题。日志里有 `css.devSourcemap` 弃用警告和 browserslist 数据过期警告，没有 oxide 解析失败。
+
+本地 dev 和 `http://127.0.0.1:3217` 预览已过。随后 `build:cloudflare` 在本机退出码 0，`wrangler deploy` 上传版本 `e9c11358-3b1e-482e-a6db-1947d23a7118`。浏览器打开 `https://ai-vue-doc.ruan-cat.com/`：标题 `AI 对话组件 - AI Vue`，暗色背景 `rgb(2, 8, 23)`，`#__nuxt.__vue_app__` 已挂载，侧栏进入 `/components`。`workers.dev` 返回 404，因为 `preview_urls = false` 且只绑了自定义域名。
+
+推到 `origin/dev` 的 `7ea2194` 触发了 Actions。`ai-vue-doc` 的 Linux 构建和脚本上传成功，随后失败：`/zones/6b25e678738d56c80426f86ce64b57f8/workers/routes` 返回无权限。同一令牌能上传 `small-alice-web-api`，是因为 API 和 VitePress 的配置都不声明路由。`3245585` 从 `packages/ai-vue-doc/wrangler.toml` 去掉 `[[routes]]`，域名保持已绑定的 `ai-vue-doc.ruan-cat.com`。
+
+同一推送还把 VitePress 的 `docs:build:run` 打红。表面报错是缺少 `markdown-it-mathjax3`，`80ee397` 补了这个可选 peer 之后 CI 仍失败。从 VitePress 包内做同样的动态 `import`，真实错误是 `entities@7` 没有 `./lib/decode_codepoint`，而 `htmlparser2@6.1.0` 仍按 2.x 读取它。全局 `entities: ^7.0.1` 把这条依赖钉错了。`b3cd6b8` 增加 `htmlparser2>entities: 2.2.0`。本机从 VitePress 包目录再导入，结果是 `IMPORT_OK`，`htmlparser2` 解析到的 `entities` 版本是 `2.2.0`。
+
+`b3cd6b8` 的 Linux Actions 已绿。文档站生产构建自检 <https://github.com/ruan-cat/SmallAliceWeb/actions/runs/46900889673> 含 Nuxt 产物启动。VitePress Worker <https://github.com/ruan-cat/SmallAliceWeb/actions/runs/46900889880> 已上传。ai-vue-doc Worker <https://github.com/ruan-cat/SmallAliceWeb/actions/runs/46900889799> 已上传。去掉路由配置之后，`https://ai-vue-doc.ruan-cat.com/` 仍是 200，标题 `AI 对话组件 - AI Vue`。
+
+ai-vue-doc 的 Linux 构建、Worker 上传和自定义域名页面有证据。暗色、侧栏和搜索是更早一次本机上传上的浏览器检查，这次 Linux 产物没有再走一遍交互。技能四地同步和 monorepo 的 OpenSpec 变更都还没落地，所以整节保持 `candidate`。`prompts/02.prompts.md` 的标题改动和未跟踪的 `memorix.toml` 不属于这次提交。
