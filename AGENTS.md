@@ -4,30 +4,8 @@
 
 ## 本项目的技能表
 
-- `openspec-apply-change`
-  - 路径：`.agents/skills/openspec-apply-change/SKILL.md`
-  - 用途：实施 OpenSpec 变更中的任务。
-  - 触发时机：开始实施、继续实施或逐项处理 OpenSpec 任务时。
-  - 参考作用：提供按任务清单推进实现的工作流。
-  - 约束：需要可用的 openspec CLI。
-- `openspec-archive-change`
-  - 路径：`.agents/skills/openspec-archive-change/SKILL.md`
-  - 用途：归档已完成的 OpenSpec 变更。
-  - 触发时机：实现完成并准备结束变更时。
-  - 参考作用：提供实验性工作流的归档步骤。
-  - 约束：仅归档已完成的变更。
-- `openspec-ff-change`
-  - 路径：`.agents/skills/openspec-ff-change/SKILL.md`
-  - 用途：快速创建实施所需的全部 OpenSpec 工件。
-  - 触发时机：用户希望快速完成工件创建时。
-  - 参考作用：减少逐工件往返的流程开销。
-  - 约束：仍需在实施前审阅生成的工件。
-- `openspec-new-change`
-  - 路径：`.agents/skills/openspec-new-change/SKILL.md`
-  - 用途：以结构化工作流启动新的功能、修复或修改。
-  - 触发时机：用户要求开始新的 OpenSpec 变更时。
-  - 参考作用：建立 proposal、design 和 tasks 等工件。
-  - 约束：需要可用的 openspec CLI。
+OpenSpec 工作流使用本机全局技能 `openspec`（Codex 为 `$openspec`，其他代理为 `/openspec`）。不要在 `.agents/skills/` 再放 `openspec-*`。
+
 - `record-bug-fix-memory` — `.agents/skills/record-bug-fix-memory/SKILL.md` — bug 修复后的经验与事故记录沉淀（非调试流程本身）。
   - **存储架构**：双层存储。SKILL.md 只放流程指导和摘要索引，详细案例存储在同目录下的独立 `YYYY-MM-DD-{slug}.md` 文件中。
   - **阅读方式**：使用此技能前，先读 SKILL.md 了解流程，再根据“案例索引”章节按需读取相关的独立案例文件。
