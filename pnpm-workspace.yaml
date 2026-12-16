@@ -18,3 +18,6 @@ allowBuilds:
   simple-git-hooks: false
   vue-demi: true
   yorkie: true
+
+minimumReleaseAgeExclude:
+  - "@ruan-cat/commitlint-config@5.2.0"
