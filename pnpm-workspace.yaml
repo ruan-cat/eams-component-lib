@@ -20,4 +20,4 @@ allowBuilds:
   yorkie: true
 
 minimumReleaseAgeExclude:
-  - "@ruan-cat/commitlint-config@5.2.0"
+  - "@ruan-cat/commitlint-config@5.2.1"
