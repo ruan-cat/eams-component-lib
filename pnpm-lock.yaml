@@ -204,8 +204,8 @@ importers:
         specifier: ^0.1.3
         version: 0.1.3
       "@ruan-cat/commitlint-config":
-        specifier: ^4.9.4
-        version: 4.9.4(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.1(@types/node@24.12.2)(typescript@5.9.3))(cz-git@1.12.0)(debug@4.4.3(supports-color@10.2.2))(fuse.js@7.1.0)(sortablejs@1.14.0)(typescript@5.9.3)(vue@3.5.45(typescript@5.9.3))
+        specifier: 5.2.0
+        version: 5.2.0(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.1(@types/node@24.12.2)(typescript@5.9.3))(cz-git@1.12.0)(debug@4.4.3(supports-color@10.2.2))(fuse.js@7.1.0)(sortablejs@1.14.0)(typescript@5.9.3)(vue@3.5.45(typescript@5.9.3))
       "@ruan-cat/taze-config":
         specifier: ^1.0.4
         version: 1.0.4(async-validator@4.2.5)(change-case@5.4.4)(debug@4.4.3(supports-color@10.2.2))(fuse.js@7.1.0)(js-yaml@4.1.1)(sortablejs@1.14.0)(taze@19.10.0)(typescript@5.9.3)(vue@3.5.45(typescript@5.9.3))
@@ -4047,12 +4047,10 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  "@ruan-cat/commitlint-config@4.9.4":
+  "@ruan-cat/commitlint-config@5.2.0":
     resolution:
-      {
-        integrity: sha512-BO21z0kJXFDesbiPenbFSQsny1TB9wRL0TrvR4Y4MgkRoYIZc6nrTVR8uHdjWCJEaPz92A0i3nWBx5sh2LoQlg==,
-        tarball: https://registry.npmjs.org/@ruan-cat/commitlint-config/-/commitlint-config-4.9.4.tgz,
-      }
+      { integrity: sha512-Z3XmGszo1hWdtWWrkf2PG8u/tPExZkvmd4z2L3h7/LiT0WX0q7DSY9NzPCIKdHad6HzMYyR+8DErDvj6PQB3gQ== }
+    engines: { node: ">=24.24.0" }
     hasBin: true
     peerDependencies:
       commitizen: ">=4"
@@ -4060,10 +4058,7 @@ packages:
 
   "@ruan-cat/taze-config@1.0.4":
     resolution:
-      {
-        integrity: sha512-4eOEKQL40nRg9CVa0t71XVY3vgD7AVzlr69ORrWVuGemD6FINQ3Y741c84q7BoXzI2wqCA61KlTbWdaazDU9jg==,
-        tarball: https://registry.npmjs.org/@ruan-cat/taze-config/-/taze-config-1.0.4.tgz,
-      }
+      { integrity: sha512-4eOEKQL40nRg9CVa0t71XVY3vgD7AVzlr69ORrWVuGemD6FINQ3Y741c84q7BoXzI2wqCA61KlTbWdaazDU9jg== }
     hasBin: true
     peerDependencies:
       taze: ">=19"
@@ -4073,10 +4068,26 @@ packages:
 
   "@ruan-cat/utils@4.25.0":
     resolution:
-      {
-        integrity: sha512-C+dA68hV3ABM7ZZRdIrhioqQzf7EQl2aKp6iL9Cr+FTGqp9hLkGkBB/pqyT85NCemdMpFYBykf3FDf1cqhFI+g==,
-        tarball: https://registry.npmjs.org/@ruan-cat/utils/-/utils-4.25.0.tgz,
-      }
+      { integrity: sha512-C+dA68hV3ABM7ZZRdIrhioqQzf7EQl2aKp6iL9Cr+FTGqp9hLkGkBB/pqyT85NCemdMpFYBykf3FDf1cqhFI+g== }
+    hasBin: true
+    peerDependencies:
+      js-yaml: "*"
+      typescript: ">=5"
+      unplugin-vue-router: ^0.12.0
+      vite-plugin-autogeneration-import-file: ">=3"
+    peerDependenciesMeta:
+      js-yaml:
+        optional: true
+      typescript:
+        optional: true
+      unplugin-vue-router:
+        optional: true
+      vite-plugin-autogeneration-import-file:
+        optional: true
+
+  "@ruan-cat/utils@4.26.0":
+    resolution:
+      { integrity: sha512-6wb1mBuBcetextSpfqsN9GYeK2fKGMsoVTuk8Kc2iOGZ5MtrbNrFC+5M5fDp+2JDCOUpWHEzq5a6EZsXep6LOQ== }
     hasBin: true
     peerDependencies:
       js-yaml: "*"
@@ -4809,10 +4820,7 @@ packages:
 
   "@vercel/nft@1.11.1":
     resolution:
-      {
-        integrity: sha512-RXQA08MdBy9WdKKXf1JCAM6HlZUOUDPDBjwHSz0ZaPcQDVisPR5hPJs2iLHVdfjHq36YIlS9AkzDceegukpqGA==,
-        tarball: https://registry.npmjs.org/@vercel/nft/-/nft-1.11.1.tgz,
-      }
+      { integrity: sha512-RXQA08MdBy9WdKKXf1JCAM6HlZUOUDPDBjwHSz0ZaPcQDVisPR5hPJs2iLHVdfjHq36YIlS9AkzDceegukpqGA== }
     engines: { node: ">=20" }
     hasBin: true
 
@@ -5484,6 +5492,11 @@ packages:
     resolution:
       { integrity: sha512-h+DEnpVvxmfVefa4jFbCf5HdH5YMDXRsmKflpf1pILZWRFlTbJpxeU55nJl4Smt5HQaGzg1o6RHFPJaOqnmBDg== }
     engines: { node: 18 || 20 || >=22 }
+
+  brace-expansion@5.1.4:
+    resolution:
+      { integrity: sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ== }
+    engines: { node: 20 || >=22 }
 
   braces@3.0.3:
     resolution:
@@ -6671,6 +6684,7 @@ packages:
     resolution:
       { integrity: sha512-XoMjdBOwe/esVgEvLmNsD3IRHkm7fbKIUGvrleloJXUZgDHig2IPWNniv+GwjyJXzuNqVjlr5+4yVUZjycJwfQ== }
     engines: { node: ^18.18.0 || ^20.9.0 || >=21.1.0 }
+    deprecated: This version is no longer supported. Please see https://eslint.org/version-support for other options.
     hasBin: true
     peerDependencies:
       jiti: "*"
@@ -8720,6 +8734,11 @@ packages:
   minimatch@10.2.4:
     resolution:
       { integrity: sha512-oRjTw/97aTBN0RHbYCdtF1MQfvusSIBQM0IZEgzl6426+8jSC0nF1a/GmnVLpfB9yyr6g6FTqWqiZVbxrtaCIg== }
+    engines: { node: 18 || 20 || >=22 }
+
+  minimatch@10.2.6:
+    resolution:
+      { integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A== }
     engines: { node: 18 || 20 || >=22 }
 
   minimatch@3.1.5:
@@ -14633,18 +14652,18 @@ snapshots:
   "@rollup/rollup-win32-x64-msvc@4.68.2":
     optional: true
 
-  "@ruan-cat/commitlint-config@4.9.4(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.1(@types/node@24.12.2)(typescript@5.9.3))(cz-git@1.12.0)(debug@4.4.3(supports-color@10.2.2))(fuse.js@7.1.0)(sortablejs@1.14.0)(typescript@5.9.3)(vue@3.5.45(typescript@5.9.3))":
+  "@ruan-cat/commitlint-config@5.2.0(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.1(@types/node@24.12.2)(typescript@5.9.3))(cz-git@1.12.0)(debug@4.4.3(supports-color@10.2.2))(fuse.js@7.1.0)(sortablejs@1.14.0)(typescript@5.9.3)(vue@3.5.45(typescript@5.9.3))":
     dependencies:
-      "@ruan-cat/utils": 4.25.0(async-validator@4.2.5)(change-case@5.4.4)(debug@4.4.3(supports-color@10.2.2))(fuse.js@7.1.0)(js-yaml@4.1.1)(sortablejs@1.14.0)(typescript@5.9.3)(vue@3.5.45(typescript@5.9.3))
+      "@ruan-cat/utils": 4.26.0(async-validator@4.2.5)(change-case@5.4.4)(debug@4.4.3(supports-color@10.2.2))(fuse.js@7.1.0)(js-yaml@4.1.1)(sortablejs@1.14.0)(typescript@5.9.3)(vue@3.5.45(typescript@5.9.3))
       changelogen: 0.6.2
       commander: 13.1.0
       commitizen: 4.3.1(@types/node@24.12.2)(typescript@5.9.3)
       consola: 3.4.2
       cz-git: 1.12.0
       js-yaml: 4.1.1
-      lodash: 4.17.23
-      minimatch: 10.2.4
-      tinyglobby: 0.2.15
+      lodash: 4.18.1
+      minimatch: 10.2.6
+      tinyglobby: 0.2.17
     transitivePeerDependencies:
       - async-validator
       - change-case
@@ -14699,6 +14718,33 @@ snapshots:
       pkg-types: 2.3.0
       pnpm-workspace-yaml: 1.6.0
       tinyglobby: 0.2.15
+    optionalDependencies:
+      js-yaml: 4.1.1
+      typescript: 5.9.3
+    transitivePeerDependencies:
+      - async-validator
+      - change-case
+      - debug
+      - drauu
+      - focus-trap
+      - fuse.js
+      - idb-keyval
+      - jwt-decode
+      - nprogress
+      - qrcode
+      - sortablejs
+      - universal-cookie
+      - vue
+
+  "@ruan-cat/utils@4.26.0(async-validator@4.2.5)(change-case@5.4.4)(debug@4.4.3(supports-color@10.2.2))(fuse.js@7.1.0)(js-yaml@4.1.1)(sortablejs@1.14.0)(typescript@5.9.3)(vue@3.5.45(typescript@5.9.3))":
+    dependencies:
+      "@vueuse/integrations": 13.9.0(async-validator@4.2.5)(axios@1.15.0(debug@4.4.3(supports-color@10.2.2)))(change-case@5.4.4)(fuse.js@7.1.0)(sortablejs@1.14.0)(vue@3.5.45(typescript@5.9.3))
+      axios: 1.15.0(debug@4.4.3(supports-color@10.2.2))
+      consola: 3.4.2
+      lodash-es: 4.18.1
+      pkg-types: 2.4.0
+      pnpm-workspace-yaml: 1.6.0
+      tinyglobby: 0.2.17
     optionalDependencies:
       js-yaml: 4.1.1
       typescript: 5.9.3
@@ -16024,6 +16070,10 @@ snapshots:
       balanced-match: 1.0.2
 
   brace-expansion@5.0.4:
+    dependencies:
+      balanced-match: 4.0.4
+
+  brace-expansion@5.1.4:
     dependencies:
       balanced-match: 4.0.4
 
@@ -19247,6 +19297,10 @@ snapshots:
   minimatch@10.2.4:
     dependencies:
       brace-expansion: 5.0.4
+
+  minimatch@10.2.6:
+    dependencies:
+      brace-expansion: 5.1.4
 
   minimatch@3.1.5:
     dependencies:
