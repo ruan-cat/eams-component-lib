@@ -184,7 +184,7 @@ compatibilityDate: {
 
 ---
 
-我准备关闭本次回话了，请你做好必要的 memorix 存储，用 `.agents\skills\record-bug-fix-memory\SKILL.md` 记录必要的经验教训。
+我准备关闭本次回话了，请你做好必要的 memorix 存储，用全局 `record-bug-fix-memory` 技能在 `docs/incidents/` 记录必要的经验教训。
 
 ## 007 <!-- 已完成 2026-9-1 codex pro20正在做 --> 重新执行一次 init-ai-md
 

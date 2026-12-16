@@ -21,5 +21,5 @@
 ## 仓内入口
 
 - 后台项目接入 Iconify 时优先复用 `ReIcon`，选型见 [use-iconify](.agents/skills/use-iconify/SKILL.md)。
-- 事故记录见 [record-bug-fix-memory](.agents/skills/record-bug-fix-memory/SKILL.md)，案例单独存档，技能页只追加索引。
+- 已解决的问题见 [事故索引](docs/incidents/README.md)。新增案例使用全局 `record-bug-fix-memory` 技能，独立存档并更新索引。
 - OpenSpec 使用全局 `openspec` 技能，仓内不复制 `openspec-*`。受命编写的报告放 [docs/reports](docs/reports/)，文件名为 `YYYY-MM-DD-英文短横线名.md`，标题含日期，开头注明 Agent 与模型，日志代码块标记 `log`。
