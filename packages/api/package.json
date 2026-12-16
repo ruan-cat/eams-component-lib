@@ -4,6 +4,9 @@
 	"private": true,
 	"type": "module",
 	"description": "EAMS standalone Nitro v3 + h3 v2 API（repro 双应用架构：docs=Nuxt4，api=nitro3/h3v2）",
+	"engines": {
+		"node": ">=24.24.0"
+	},
 	"scripts": {
 		"dev": "nitro dev",
 		"build": "nitro build",

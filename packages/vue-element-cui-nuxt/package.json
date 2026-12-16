@@ -4,6 +4,9 @@
 	"homepage": "https://vec.ruan-cat.com",
 	"version": "4.0.0",
 	"type": "module",
+	"engines": {
+		"node": ">=24.24.0"
+	},
 	"scripts": {
 		"dev": "nuxt dev",
 		"predev": "nuxt prepare",
