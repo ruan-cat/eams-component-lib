@@ -21,7 +21,7 @@
 - `turbo` 组织构建、开发与任务编排
 - `relizy` 管理子包独立版本线，`bumpp` + `changelogen` 负责根包版本、根级 `CHANGELOG.md` 与 root release commit
 - `GitHub Actions` + `gh release create` 从根级 `CHANGELOG.md` 提取内容创建 GitHub Release
-- `eslint`、`prettier`、`simple-git-hooks`、`lint-staged` 负责代码质量收敛
+- `eslint`、`oxfmt`、`rumdl`、`simple-git-hooks`、`lint-staged` 负责代码质量收敛
 - `vitest` 覆盖组件库与文档站测试
 
 ## 目录结构
