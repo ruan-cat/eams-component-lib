@@ -815,7 +815,7 @@ description: 当用户要求在 bug 已经定位并修复后，记录排错经�
 
 **实际根因**
 
-- AI 在替换 `import { platform } from "node:os"` 为 `std-env` 时，只确认了"Nuxt 生态已经内置 `std-env`"就直接使用，没有检查当前 `package.json` 是否显式声明了该依赖。在 pnpm 严格模式或其他包管理器下，这种幽灵依赖会直接导致 `ERR_MODULE_NOT_FOUND`。
+- AI 在替换 `import { platform } from "node:os"` 为 `std-env` 时，只确认了 "Nuxt 生态已经内置 `std-env`" 就直接使用，没有检查当前 `package.json` 是否显式声明了该依赖。在 pnpm 严格模式或其他包管理器下，这种幽灵依赖会直接导致 `ERR_MODULE_NOT_FOUND`。
 
 **关键误导点**
 

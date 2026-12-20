@@ -603,8 +603,8 @@ Apply this patch:
 +## CI 自检
 
 - +`bash
-+pnpm run ci
-+`
+  +pnpm run ci
+  +`
 
   +该命令会顺序执行根级 lint、Turbo 构建、组件库测试，以及文档站生产构建。
   +GitHub Actions `ci.yml` 复用同一条命令链；当仓库配置了 `TURBO_TOKEN` 与 `TURBO_TEAM` 时，会自动接入 Turbo 远程缓存。
@@ -612,15 +612,15 @@ Apply this patch:
   +## 发版与 GitHub Release
 
 - +`bash
-+pnpm run release:relizy
-+`
+  +pnpm run release:relizy
+  +`
 
   +预演版本计划时使用：
 
 - +`bash
-+pnpm run release:changelog:dry-run
-+pnpm run release:relizy:dry-run
-+`
+  +pnpm run release:changelog:dry-run
+  +pnpm run release:relizy:dry-run
+  +`
 
   +当前仓库的发布边界如下：
   +- 不执行 npm publish。

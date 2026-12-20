@@ -2,6 +2,11 @@
 	"name": "@eams-monorepo/vue-element-cui-legacy",
 	"version": "0.1.0",
 	"private": true,
+	"author": {
+		"name": "ruan-cat",
+		"email": "1219043956@qq.com",
+		"url": "https://github.com/ruan-cat"
+	},
 	"scripts": {
 		"serve": "vue-cli-service serve",
 		"build": "vue-cli-service build",
@@ -26,8 +31,12 @@
 		"sass-loader": "8.0.2",
 		"vue-template-compiler": "^2.6.11"
 	},
+	"browserslist": [
+		"> 1%",
+		"last 2 versions",
+		"not dead"
+	],
 	"eslintConfig": {
-		"root": true,
 		"env": {
 			"node": true
 		},
@@ -38,16 +47,7 @@
 		"parserOptions": {
 			"parser": "babel-eslint"
 		},
+		"root": true,
 		"rules": {}
-	},
-	"browserslist": [
-		"> 1%",
-		"last 2 versions",
-		"not dead"
-	],
-	"author": {
-		"name": "ruan-cat",
-		"email": "1219043956@qq.com",
-		"url": "https://github.com/ruan-cat"
 	}
 }

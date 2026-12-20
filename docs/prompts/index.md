@@ -1,6 +1,6 @@
 # 杂项提示词
 
-本 monorepo 项目的各种杂项提示词。目前由`糕鸭果`高频使用。不在乎项目是否干净，只在乎是否高效完成任务。
+本 monorepo 项目的各种杂项提示词。目前由 `糕鸭果` 高频使用。不在乎项目是否干净，只在乎是否高效完成任务。
 
 ## 001 <!-- 已完成 --> $using-git-worktrees 为 admin 后台项目增加 11comm 项目的 iconify 方案
 
@@ -105,7 +105,7 @@ Vercel
 3. 在 memorix 内记录状态和决策。如果你完成了修复，请你记得更新本项目的内部 memorix 的历史记录信息。
 
 及时使用本地 memorix MCP 存储本次会话的记忆
-请你及时使用 memorix MCP，将本次会话出现的错误误区，经验教训，重大更改决策等内容，存储到本地记忆内。避免下次再出现类似的错误。主动使用`memorix_session_start`工具，显式项目绑定建立项目上下文，再用项目 scope 检索；如果超时失败，或用 CLI `memorix memory search` 兜底，或者是其他直接的 memorix cli 来完成记忆读取和和存储任务
+请你及时使用 memorix MCP，将本次会话出现的错误误区，经验教训，重大更改决策等内容，存储到本地记忆内。避免下次再出现类似的错误。主动使用 `memorix_session_start` 工具，显式项目绑定建立项目上下文，再用项目 scope 检索；如果超时失败，或用 CLI `memorix memory search` 兜底，或者是其他直接的 memorix cli 来完成记忆读取和和存储任务
 
 ### <!-- codex pro20 正在做 --> 2026-8-31 沟通，推进 `upgrade-shadcn-docs-nuxt-dependencies` 任务
 
@@ -291,7 +291,7 @@ pnpm-workspace.yaml 仅 packages + allowBuilds + 2 条 dedupe override（无脏�
 我们本轮对话产生了非常多关键的经验教训，和可复用的经验。
 我要求你根据 `docs\reports\2026-11-11-up\2026-11-11-nuxt4-dependency-upgrade.md` 文档，本轮对话内涉及到的关键内容，和你遇到的各种各样的误区与经验教训，和你和存储到 memorix 内的记忆与决策，都给我在 init-shadcn-docs-nuxt 技能内落地。我们要升级好 init-shadcn-docs-nuxt 技能。
 
-对于 monorepo 项目，这个全局 skills 修改、维护、重新发布、和下载的`技能迭代任务`。你安排一个独立的子代理去独立完成，因为全局技能的迭代升级不属于本会话的核心任务，属于支线任务，所以按照以下严格的标准流程去做：
+对于 monorepo 项目，这个全局 skills 修改、维护、重新发布、和下载的 `技能迭代任务`。你安排一个独立的子代理去独立完成，因为全局技能的迭代升级不属于本会话的核心任务，属于支线任务，所以按照以下严格的标准流程去做：
 
 1. 在本机内找到 github `ruan-cat/monorepo` 仓库对应的项目。路径大多数情况在 `D:\code\ruan-cat\monorepo` 目录内。
 2. 在目录内，找到你要维护修改的技能，编写修改完技能后，用 `release-ai-plugins` 技能，编写 json 版本文件、apply 应用变更日志的修改；

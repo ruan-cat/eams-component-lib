@@ -10,7 +10,7 @@
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | 1. 内置 Nuxt 为 4 而非 3                | ✅ 达成                                                                                                                        | `nuxt@4.6.4`（构建横幅 `Nuxt 4.6.4 (with Nitro 2.13.6, Vite 8.3.7 and Vue 3.5.45)`）                                           |
 | 2. Nitro 必须 v3                        | ✅ 项目级达成（双应用，见 §15；**用户 2026-11-14 裁决接受该口径**）；强塞 docs 运行时不可行（§4）                              | 强制 `nitropack→npm:nitro@3.0.261103-rc` 后 `nuxt prepare`/build 均 exit 1：`Loading @nuxt/nitro-server server builder failed` |
-| 3. h3 必须高版本(v2)                    | ✅ 项目级达成（双应用，见 §15；**用户 2026-11-14 裁决接受该口径**）；强塞 docs 运行时不可行（§4）                              | 单独 override `h3:^2.0.8` 同样 exit 1，同一报错                                                                                |
+| 3. h3 必须高版本 (v2)                   | ✅ 项目级达成（双应用，见 §15；**用户 2026-11-14 裁决接受该口径**）；强塞 docs 运行时不可行（§4）                              | 单独 override `h3:^2.0.8` 同样 exit 1，同一报错                                                                                |
 | 4. 清缓存+重装后 dev/preview 浏览器可用 | ✅ 达成                                                                                                                        | 全量隔离 node_modules/.turbo/dist/.nuxt/.vercel-output 后冷装；dev(3000)/preview(3210) 真实 Chrome 交互全绿（§5）              |
 | 5. 分类提交 + 部署后生产可用            | ✅ 达成：分类提交完成；Nuxt4 已上线生产（§14），现行通道 Git-integration push 即部署（§17），生产真实浏览器复核全绿（§15/§17） | 见 §11                                                                                                                         |
 | 6. 本报告                               | ✅                                                                                                                             | 本文件                                                                                                                         |
@@ -104,7 +104,7 @@ ERROR [unhandledRejection] Error during dependency optimization:
 
 **2026-11-14 冷缓存 A/B 复测**（vite 8.3.7 / rolldown 1.2.18 / oxide 4.3.5=最新）：移除 exclude 立即复现 `UNLOADABLE_DEPENDENCY`、dev 503；保留则 oxide 0 + 真实浏览器水合全绿（el-table 3 行 / 侧栏 29 / `__vue_app__` true）。该块是 **dev 侧精确守卫**：dev 直跑 `nuxt dev` 不经 turbo，与 turbo 缓存/dist 产物无关，也不影响云端构建。**删除条件** = vite/rolldown 上游修复后（8.3.8+）冷缓存复测通过；在此之前保留，非过时配置。
 
-**排查教训**：dev"页面能打开"≠"可用"。必须用真实浏览器验证**交互**（按钮状态变化、表格行数、主题 class 切换），并用网络面板找 `[pending]` 的优化依赖请求；console 干净不代表模块图健康。
+**排查教训**：dev" 页面能打开"≠"可用"。必须用真实浏览器验证**交互**（按钮状态变化、表格行数、主题 class 切换），并用网络面板找 `[pending]` 的优化依赖请求；console 干净不代表模块图健康。
 
 ## 4. Nitro v3 / h3 v2 实验：生态结构性不可行（今日实测）
 
@@ -123,7 +123,7 @@ npm 元数据（2026-11-11，registry.npmjs.org）：
 
 `@nuxt/nitro-server` 在**模块加载期**即调用 h3 v1 / nitropack API，故 v2/v3 在加载期就崩，连 prerender 都到不了。与 repro 仓 R45（h3 2.0.8 → prerender 全 500）方向一致，且本仓把失败点前移到了更早期。
 
-**结论与建议**：验收标准 2、3 与标准 1 在"Nuxt 渲染的文档站"这一形态下**互斥**。若组织内确需 Nitro v3 + h3 v2，唯一正确形态是**独立 API 应用**（repro 仓 `apps/api` 即 `nitro 3.x + h3 2.x`），而非改造文档站运行时。文档站应接受 Nuxt 4 官方的 nitropack 2.13.6 + h3 1.15.11。**不要**用 override 强塞，那会把可部署站点变成不可构建。
+**结论与建议**：验收标准 2、3 与标准 1 在 "Nuxt 渲染的文档站"这一形态下**互斥**。若组织内确需 Nitro v3 + h3 v2，唯一正确形态是**独立 API 应用**（repro 仓 `apps/api` 即 `nitro 3.x + h3 2.x`），而非改造文档站运行时。文档站应接受 Nuxt 4 官方的 nitropack 2.13.6 + h3 1.15.11。**不要**用 override 强塞，那会把可部署站点变成不可构建。
 
 ## 5. 浏览器实机验收（真实 Chrome，browser-use MCP）
 
@@ -296,7 +296,7 @@ Nuxt4 依赖升级与本地验收**已完成**；Vercel 上线的剩余阻塞是
 | preview :3210         | `.output/nitro.json` framework nuxt 4.6.4、preset node-server            | el-table 1/3 行、代码面板、暗色切换              | —                                |
 | 生产 vec.ruan-cat.com | CI 从 main(Nuxt4) 部署、Git 已断开；页面体量 58068B(Nuxt4)≠Nuxt3 503672B | el-table 1/3 行、代码面板切换                    | 仅 logo `/_ipx/` 404（cosmetic） |
 
-> entry 哈希本地与生产不同属 Linux CI 重构建的平台差异，非假阳性信号；生产身份由"CI 从 main 部署 + Git 断开 + Nuxt4 体量页面"三重认定。
+> entry 哈希本地与生产不同属 Linux CI 重构建的平台差异，非假阳性信号；生产身份由 "CI 从 main 部署 + Git 断开 + Nuxt4 体量页面"三重认定。
 
 **nitro v3 + h3 v2 API 包**（`packages/api`，repro 双应用架构）：`nitro 3.0.261103-rc` + `h3 2.0.8`，`serverDir:"server"` + `server/routes/health.get.ts`（`defineHandler`）。`nitro build` exit 0，`/health` 返回 `{"ok":true,"nitro":3,"h3":2}`。**项目级 nitro=v3、h3=v2 成立（验收 2/3）**；文档站保持 Nuxt4 官方运行时（nitropack2/h3v1 为 Nuxt 内置，不可替换）。
 
@@ -310,12 +310,12 @@ Nuxt4 依赖升级与本地验收**已完成**；Vercel 上线的剩余阻塞是
 
 | 激进删除                                                      | 被迫补回                                                            | 违反的技能条款                                                     |
 | ------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `58355f4` 清空 overrides+移除 shamefully-hoist                | `b321e31` 恢复 entities override；`b5ba248` 恢复 shamefully-hoist   | "每一项都应有可删除条件"；"不在没有产物级回归证据时删除运行时补丁" |
+| `58355f4` 清空 overrides+ 移除 shamefully-hoist               | `b321e31` 恢复 entities override；`b5ba248` 恢复 shamefully-hoist   | "每一项都应有可删除条件"；"不在没有产物级回归证据时删除运行时补丁" |
 | `409a957` 删 noExternal/alias/shim；`42b0041` 删 popper alias | `99b4ab0` 恢复 popper alias；`6d99df1` 补 element-plus UI 链 inline | noExternal/inline 精确准入；popper alias 为历史实证修法            |
 | `ab71b76` `inline:[/node_modules/]` 广谱内联                  | 后续收窄为精确列表                                                  | 明禁 `inline:[/.*/]` 通用解                                        |
 | `5664e8c` node-linker=hoisted                                 | `99b4ab0` 回退                                                      | hoist 反模式（nuxt#13644）                                         |
 
-**草率归因**：`1de7835`"上游阻塞"、`cbff648`"Windows 产物不可移植" 均为未穷尽单变量实验前的过早结论；真根因（element-plus 外部化 + popper alias 闭包缺包）到 `6d99df1` 才定位。Windows 产物 symlink 问题真实存在（R53），但把它当"唯一根因"而忽略闭包 inline 配套，是归因不全。
+**草率归因**：`1de7835`" 上游阻塞"、`cbff648`"Windows 产物不可移植" 均为未穷尽单变量实验前的过早结论；真根因（element-plus 外部化 + popper alias 闭包缺包）到 `6d99df1` 才定位。Windows 产物 symlink 问题真实存在（R53），但把它当"唯一根因"而忽略闭包 inline 配套，是归因不全。
 
 **根因（5-Why）**：返工←激进删除+广谱 workaround←未先完整读/应用技能与 repro 台账←把"配置简化"目标置于"单变量、可删除条件、产物级回归证据"纪律之上←急于交付绿信号。
 
@@ -329,7 +329,7 @@ Nuxt4 依赖升级与本地验收**已完成**；Vercel 上线的剩余阻塞是
 
 **裁决**：inline 修复后云端自建可靠 → **prebuilt 工作流属过度设计，删除**（`eb1c5f5`），恢复 Git-integration 自动部署（push 即部署，最简）。删除后生产复测 200。`VERCEL_*` secrets 保留备用。
 
-**修正先前结论**：§14/§16 中"云端构建不可靠/必须 Linux CI prebuilt"的表述**作废**——那是 inline 修复前的观测；根因（element-plus 外部化+popper alias 闭包）修复后，Git-integration 云端自建与本地/CI 产物一致可靠。Windows 产物 symlink 不可移植（R53）仍成立，但只影响"本地 Windows 产物直接上传"，不影响云端 Linux 自建。
+**修正先前结论**：§14/§16 中"云端构建不可靠/必须 Linux CI prebuilt" 的表述**作废**——那是 inline 修复前的观测；根因（element-plus 外部化 +popper alias 闭包）修复后，Git-integration 云端自建与本地/CI 产物一致可靠。Windows 产物 symlink 不可移植（R53）仍成立，但只影响"本地 Windows 产物直接上传"，不影响云端 Linux 自建。
 
 **最终部署形态**：Git-integration 自动部署（push main → Vercel 云端 Linux 自建 → 生产）。配置最简：无 prebuilt 工作流、无 node-linker/hoist、无广谱 inline；仅 §0.5 精确 inline 列表 + dedupe overrides + buildDir + popper alias + oxide exclude + logo routeRules（本地 ipx 回退用）。
 

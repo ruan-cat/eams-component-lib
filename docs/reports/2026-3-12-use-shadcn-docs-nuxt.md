@@ -307,7 +307,7 @@ starter 的首页是典型的 hero + iframe 示例页：前半段用 `::hero` �
 ### 一个很重要的发现
 
 它的 `app.config.ts` 和 `content/index.md` 目前看起来几乎还是 starter 默认内容：站点名、描述、header title、GitHub 链接、首页 hero 文案都还是 `shadcn-docs-nuxt` 默认模板风格。([turn550619view6], [turn499427view4])
-这意味着：\*\*这个仓库最值得看的不是它怎么改品牌，而是它怎么往模板里塞([GitHub][11])
+这意味着：\*\*这个仓库最值得看的不是它怎么改品牌，而是它怎么往模板里塞 ([GitHub][11])
 
 ### 你适合抄什么
 
@@ -323,12 +323,12 @@ starter 的首页是典型的 hero + iframe 示例页：前半段用 `::hero` �
 - 当前 `app.config.ts` 的品牌文案
 - 当前 `content/index.md` 的首页文案
 
-因为这些目前还没有真正([GitHub][3])
+因为这些目前还没有真正 ([GitHub][3])
 
 ### 对你的价值
 
 如果你的目标是 **“用 shadcn-docs-nuxt 做 Vue 组件库文档站，而不是普通 docs”**，那这 3 个里它最有借鉴价值。
-它回答的是：\*\*怎么把 docs 模板演化成组([GitHub][3])
+它回答的是：\*\*怎么把 docs 模板演化成组 ([GitHub][3])
 
 ---
 
@@ -345,7 +345,7 @@ starter 的首页是典型的 hero + iframe 示例页：前半段用 `::hero` �
 - 产品描述改成 analytics 文案
 - 主题色改成 `blue`
 - header / footer / toc 链接都指向真实 GitHub、作者站点、Issue、Docs 仓库
-  这说明 `app.config.ts` 就是你把 starter “变成你自([GitHub][12])
+  这说明 `app.config.ts` 就是你把 starter “变成你自 ([GitHub][12])
 
 ### 再看哪里
 
@@ -361,7 +361,7 @@ starter 的首页是典型的 hero + iframe 示例页：前半段用 `::hero` �
 - 自定义 `umami` 配置
 - 自定义代码高亮主题
 - `@nuxt/icon` client bundle 配置。
-  这说明它不只是渲染文档，而是在把文档站当作([GitHub][13])
+  这说明它不只是渲染文档，而是在把文档站当作 ([GitHub][13])
 
 ### 首页怎么改造的
 
@@ -371,7 +371,7 @@ starter 的首页是典型的 hero + iframe 示例页：前半段用 `::hero` �
 - 一个带 release announcement 的 hero
 - CTA 按钮（Get Started / StackBlitz）
 - 后面跟一组产品特性卡片，如 SSR、Composables、Proxy Mode、Easy to use
-  这说明 `nuxt-umami-docs` 已经走到了“产品文档([GitHub][14])
+  这说明 `nuxt-umami-docs` 已经走到了“产品文档 ([GitHub][14])
 
 ### 还要看哪里
 
@@ -392,12 +392,12 @@ starter 的首页是典型的 hero + iframe 示例页：前半段用 `::hero` �
 - `nuxt-umami` 模块本身的接法
 - 具体的 analytics / proxy 业务文案
 
-因为那些是产品专属([GitHub][12])
+因为那些是产品专属 ([GitHub][12])
 
 ### 对你的价值
 
 这个仓库最适合回答：
-\*\*“当我已经从 starter 起步，下一步怎么把它改成真实可发布的([GitHub][4])
+\*\*“当我已经从 starter 起步，下一步怎么把它改成真实可发布的 ([GitHub][4])
 
 ---
 
@@ -411,12 +411,12 @@ starter 的首页是典型的 hero + iframe 示例页：前半段用 `::hero` �
 ## 你要组件库官网能力
 
 抄 `shadcn-docs-ui-thing`。
-因为它已经开始处理组件目录、composables、plugins、utils、Tailwind 位置、模块集成、表单表格图表动画这些“组件([GitHub][8])
+因为它已经开始处理组件目录、composables、plugins、utils、Tailwind 位置、模块集成、表单表格图表动画这些“组件 ([GitHub][8])
 
 ## 你要真实品牌产品化
 
 抄 `nuxt-umami-docs`。
-因为它展示了如何把 starter 改成真实品牌、真实首页、真实链接、真实模([GitHub][4])
+因为它展示了如何把 starter 改成真实品牌、真实首页、真实链接、真实模 ([GitHub][4])
 
 ---
 
@@ -428,7 +428,7 @@ starter 的首页是典型的 hero + iframe 示例页：前半段用 `::hero` �
 抄它的 `nuxt.config.ts` 极简模式和 `app.confi([GitHub][5])
 
 组件系统层用 `shadcn-docs-ui-thing`：
-抄它的 `ui-thing.config.ts` 思路、`app/` 目录布局、依赖选型、组件相关([GitHub][3])
+抄它的 `ui-thing.config.ts` 思路、`app/` 目录布局、依赖选型、组件相关 ([GitHub][3])
 
 品牌与首页层用 `nuxt-umami-docs`：
 抄它的 `app.config.ts` 品牌化方式和 `content/index.([GitHub][12])
@@ -447,7 +447,7 @@ starter 的首页是典型的 hero + iframe 示例页：前半段用 `::hero` �
 2. `app.config.ts`
 3. `content/index.md`
 4. `package.json`
-   目标([GitHub][5])
+   目标 ([GitHub][5])
 
 ## `isbrandonw/shadcn-docs-ui-thing`
 
@@ -471,7 +471,7 @@ starter 的首页是典型的 hero + iframe 示例页：前半段用 `::hero` �
 4. `components/content/`
 5. `.github/workflows`
 6. `package.json`
-   目标：搞清楚真实项目文档站怎么([GitHub][12])
+   目标：搞清楚真实项目文档站怎么 ([GitHub][12])
 
 ---
 
@@ -480,7 +480,7 @@ starter 的首页是典型的 hero + iframe 示例页：前半段用 `::hero` �
 如果你现在就要开始搭自己的站：
 
 **先用 `shadcn-docs-nuxt-starter` 起项目骨架，再把 `shadcn-docs-ui-thing` 里“组件库能力”相关的目录和依赖思路搬进去，最后参考 `nuxt-umami-docs` 重写首页与品牌配置。**
-这样你不会继承 `ui-thing` 里还没改干净的 starter 文案，但能拿到它最有价值的组件库扩展思路，同时又能学到 `nuxt-umami-docs` 那种更成熟的([GitHub][1])
+这样你不会继承 `ui-thing` 里还没改干净的 starter 文案，但能拿到它最有价值的组件库扩展思路，同时又能学到 `nuxt-umami-docs` 那种更成熟的 ([GitHub][1])
 
 下一条我可以直接继续给你做一份：
 **“基于这三个仓库融合出来的组件库文档站目录模板”**，我会把 `app/`、`content/`、`components/content/`、`app.config.ts`、`nuxt.config.ts` 应该怎么写成

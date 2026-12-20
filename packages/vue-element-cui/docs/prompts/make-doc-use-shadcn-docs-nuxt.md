@@ -29,7 +29,7 @@
 
 ## 形成一份计划
 
-注意使用全局技能`brainstorming`生成计划，在 `docs\plans` 形成一个计划。
+注意使用全局技能 `brainstorming` 生成计划，在 `docs\plans` 形成一个计划。
 
 ## 生成一份完整完善的 openspec 任务
 
