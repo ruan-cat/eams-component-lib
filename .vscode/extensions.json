@@ -19,8 +19,10 @@
 
 		// ========== 代码格式化与检查 ==========
 
-		// 使用 prettier 实现格式化
-		"esbenp.prettier-vscode",
+		// 使用 Oxfmt 实现格式化
+		"oxc.oxc-vscode",
+		// 使用 rumdl 处理 Markdown 中英文与数字间距
+		"rvben.rumdl",
 		// 使用 eslint 实现代码检查
 		"dbaeumer.vscode-eslint",
 		// 行内展示错误与警告信息，提升错误可见性
@@ -91,6 +93,7 @@
 	],
 	"unwantedRecommendations": [
 		// 已知被替代的旧 Todo Tree；这里只表达工作区不再推荐，不代表卸载或禁用
-		"Gruntfuggly.todo-tree"
+		"Gruntfuggly.todo-tree",
+		"esbenp.prettier-vscode"
 	]
 }

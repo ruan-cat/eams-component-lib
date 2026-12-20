@@ -14,7 +14,7 @@ export default {
 	 * @see https://juejin.cn/post/7381372081915166739#heading-8
 	 * @see https://fabric.modyqyw.top/zh-Hans/guide/git/commitlint.html#%E6%95%B4%E5%90%88-simple-git-hooks
 	 */
-	"pre-commit": "pnpm exec lint-staged",
-	// 项目已有 commitlint.config.cjs，保留原有 --no-install 调用。
-	"commit-msg": "npx --no-install commitlint --edit ${1}",
+	"pre-commit": "pnpm exec lint-staged --config ./lint-staged.config.js --concurrent false",
+	// 项目已有 commitlint.config.cjs，使用项目内的 commitlint。消息文件路径必须带双引号。
+	"commit-msg": 'pnpm exec commitlint --edit "${1}"',
 };

@@ -2,12 +2,26 @@
 	"files.eol": "\n",
 
 	// === 编辑器格式化配置 ===
+	"prettier.enable": false,
 	"editor.formatOnSave": true,
-	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.formatOnSaveMode": "file",
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"oxc.enable.oxfmt": true,
+	"oxc.enable.oxlint": false,
+	"rumdl.enable": true,
+	"rumdl.lint.run": "onSave",
+	"rumdl.fixOnSave": false,
+	"[markdown]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[skill]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
 
 	// Auto fix
 	"editor.codeActionsOnSave": {
 		"source.fixAll.eslint": "explicit",
+		"source.fixAll.rumdl": "explicit",
 		"source.organizeImports": "never"
 	},
 
@@ -208,10 +222,10 @@
 		"AGENTS.md": "CLAUDE.md,GEMINI.md,DESIGN.md",
 		"tsconfig.json": "tsconfig.*.json, env.d.ts",
 		"vite.config.*": "jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*, pages.config.*, manifest.config.*, uno.config.*, volar.config.*, *.env, .env.*, alova.config.*",
-		"package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .prettier*, prettier*, .editorconfig, tsconfig.json, LICENSE, .gitattributes, .gitignore, .gitpod.yml, CNAME, .npmrc, .browserslistrc, .nvmrc, renovate.json",
+		"package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .oxfmtrc.json, .rumdl.toml, .editorconfig, tsconfig.json, LICENSE, .gitattributes, .gitignore, .gitpod.yml, CNAME, .npmrc, .browserslistrc, .nvmrc, renovate.json",
 		".env": ".env*",
 		"README.md": "index.html, favicon.ico, robots.txt, CHANGELOG.md",
 		".git-cz.json": ".versionrc",
-		"eslint.config.mjs": ".commitlintrc.*, .prettier*, .editorconfig, commitlint.*, .eslint*"
+		"eslint.config.js": ".commitlintrc.*, .editorconfig, commitlint.*, .eslint*"
 	}
 }

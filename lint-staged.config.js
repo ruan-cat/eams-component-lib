@@ -6,10 +6,10 @@
  */
 
 /**
- * 仅对 Prettier 常见支持的源码、样式、配置和文档文件做预提交格式化，
+ * 仅对常见源码、样式、配置和文档文件做预提交格式化，
  * 避免对二进制文件或无关文件触发无意义的扫描。
  */
-const prettierExtensions = [
+const formatExtensions = [
 	"js",
 	"jsx",
 	"ts",
@@ -21,6 +21,7 @@ const prettierExtensions = [
 	"vue",
 	"json",
 	"md",
+	"markdown",
 	"mdx",
 	"yml",
 	"yaml",
@@ -32,25 +33,44 @@ const prettierExtensions = [
 
 /**
  * 使用精确的文件类型匹配，替代 `"*"` 的全量匹配方式，
- * 减少 lint-staged 与 Prettier 在提交前的启动和扫描开销。
- *
- * @see https://github.com/lint-staged/lint-staged/blob/main/README.md#automatically-fix-code-style-with-prettier-for-any-format-prettier-supports
+ * 减少 lint-staged 在提交前的启动和扫描开销。
  */
-const prettierPattern = `**/*.{${prettierExtensions.join(",")}}`;
+const formatPattern = `**/*.{${formatExtensions.join(",")}}`;
+
+/**
+ * @param {string[]} files
+ * @returns {string}
+ */
+function quoteFiles(files) {
+	return files.map((file) => `"${file.replaceAll('"', '\\"')}"`).join(" ");
+}
 
 export default {
-	[prettierPattern]: (files) => {
+	[formatPattern]: (files) => {
 		/**
-		 * 锁文件体积较大、格式稳定，提交前不再交给 Prettier 处理，
+		 * 锁文件体积较大、格式稳定，提交前不再交给格式化处理，
 		 * 避免它拖慢 pre-commit。
 		 */
-		const targetFiles = files.filter((file) => file !== "pnpm-lock.yaml");
+		const targetFiles = files.filter((file) => !file.replaceAll("\\", "/").endsWith("pnpm-lock.yaml"));
 
 		if (targetFiles.length === 0) {
 			return [];
 		}
 
-		/** 返回给 lint-staged 的命令数组。 */
-		return [`prettier --experimental-cli --write --no-parallel ${targetFiles.join(" ")}`];
+		const markdownFiles = targetFiles.filter((file) => /\.(md|markdown)$/i.test(file));
+		const otherFiles = targetFiles.filter((file) => !/\.(md|markdown)$/i.test(file));
+		/** 返回给 lint-staged 的命令数组。Markdown 先补间距，再交给 Oxfmt。 */
+		const commands = [];
+
+		if (markdownFiles.length > 0) {
+			commands.push(`rumdl fmt --no-cache ${quoteFiles(markdownFiles)}`);
+			commands.push(`oxfmt --write --no-error-on-unmatched-pattern ${quoteFiles(markdownFiles)}`);
+		}
+
+		if (otherFiles.length > 0) {
+			commands.push(`oxfmt --write --no-error-on-unmatched-pattern ${quoteFiles(otherFiles)}`);
+		}
+
+		return commands;
 	},
 };
