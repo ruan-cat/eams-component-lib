@@ -48,7 +48,7 @@
 - `old/vue-element-cui/**`
 - `packages/vue-element-cui/**`
 - `packages/vue-element-cui-nuxt/**`
-- `docs/superpowers/specs/2026-04-09-component-library-showcase-repo-design.md`
+- `docs/superpowers/specs/26-0409-component-library-showcase-repo-design.md`
 
 ### Final Shape
 

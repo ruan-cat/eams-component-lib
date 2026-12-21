@@ -7,7 +7,7 @@
 - 示例展示体系过薄，无法稳定提供“先看效果，再看代码，再看说明”的 live demo 体验。
 - 设计规范、最佳实践、开发约定等共性内容没有独立栏目，知识分散在旧组件页中。
 
-本次变更已经在 `docs/plans/2026-03-13-vue-element-cui-nuxt-shadcn-docs-rebuild-plan.md` 中形成实施计划，并经本次会话确认以下关键边界：
+本次变更已经在 `docs/plans/26-0313-vue-element-cui-nuxt-shadcn-docs-rebuild-plan.md` 中形成实施计划，并经本次会话确认以下关键边界：
 
 - 以 `shadcn-docs-nuxt` 为底座。
 - 目标是“组件库官网化”，而不是品牌营销站。

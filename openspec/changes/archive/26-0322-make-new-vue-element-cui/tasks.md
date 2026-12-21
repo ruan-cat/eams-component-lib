@@ -208,7 +208,7 @@
 
 ## 15. 构建工具切换（tsdown → Vite）
 
-- [x] 15.1 编写 tsdown 构建失败技术报告（docs/reports/2026-03-11-tsdown-build-failure-and-migration-to-vite.md）
+- [x] 15.1 编写 tsdown 构建失败技术报告（docs/reports/26-0311-tsdown-build-failure-and-migration-to-vite.md）
 - [x] 15.2 删除 tsdown.config.ts 配置文件
 - [x] 15.3 创建 vite.config.ts 配置文件，配置 library mode
 - [x] 15.4 更新 package.json 构建脚本（dev、build、build:js）

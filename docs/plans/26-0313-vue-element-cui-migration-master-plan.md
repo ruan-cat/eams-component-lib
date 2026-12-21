@@ -132,7 +132,7 @@
 
 文档站部分不再沿用旧的 `Nuxt Content + pages/docs` 计划，而以以下文件为正式执行蓝本：
 
-- `docs/plans/2026-03-13-vue-element-cui-nuxt-shadcn-docs-rebuild-plan.md`
+- `docs/plans/26-0313-vue-element-cui-nuxt-shadcn-docs-rebuild-plan.md`
 
 该计划已经明确：
 
@@ -223,10 +223,10 @@
 
 从现在开始，各计划文件职责如下：
 
-- `docs/plans/2026-03-13-vue-element-cui-migration-master-plan.md`
+- `docs/plans/26-0313-vue-element-cui-migration-master-plan.md`
   作为 Vue Element CUI 整体迁移主计划
 
-- `docs/plans/2026-03-13-vue-element-cui-nuxt-shadcn-docs-rebuild-plan.md`
+- `docs/plans/26-0313-vue-element-cui-nuxt-shadcn-docs-rebuild-plan.md`
   作为文档站重构的专项实施计划
 
 ## 后续要求

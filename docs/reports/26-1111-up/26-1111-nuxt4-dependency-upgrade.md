@@ -1,7 +1,7 @@
 # 2026-11-11 Nuxt 4 依赖升级与 shadcn-docs-nuxt 系列故障治理
 
 > Agent 工具：Qoder Desktop（qoder-cn CLI）。AI 模型：本会话未暴露可靠模型标识，不臆造。
-> 经验来源：`D:\code\ruan-cat\shadcn-docs-nuxt-production-repro` 实验仓（R01–R54、FINDINGS、HANDOFF、分支实验）+ memorix 会话记忆 + 本仓 `docs/reports/2026-8-31-fix-shadcn-docs-nuxt` 与 openspec 归档。
+> 经验来源：`D:\code\ruan-cat\shadcn-docs-nuxt-production-repro` 实验仓（R01–R54、FINDINGS、HANDOFF、分支实验）+ memorix 会话记忆 + 本仓 `docs/reports/26-0831-fix-shadcn-docs-nuxt` 与 openspec 归档。
 > 目标仓库：`eams-component-lib`，文档站 `packages/vue-element-cui-nuxt`，生产 https://vec.ruan-cat.com/ 。
 
 ## 0. 结论速览

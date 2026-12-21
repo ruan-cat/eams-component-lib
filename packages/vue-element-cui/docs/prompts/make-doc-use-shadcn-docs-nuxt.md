@@ -8,7 +8,7 @@
 
 ## 深刻调研 `shadcn-docs-nuxt` 技术方案
 
-这份报告 `docs\reports\2026-3-12-use-shadcn-docs-nuxt.md` 说明了你需要重点调研的 `shadcn-docs-nuxt` 的文件。重点学会如何使用 `shadcn-docs-nuxt` 来为 vue-element-cui 搭建组件库。
+这份报告 `docs\reports\26-0312-use-shadcn-docs-nuxt.md` 说明了你需要重点调研的 `shadcn-docs-nuxt` 的文件。重点学会如何使用 `shadcn-docs-nuxt` 来为 vue-element-cui 搭建组件库。
 
 ## 深刻阅读本地的代码仓库
 
@@ -21,7 +21,7 @@
 
 ## 根据报告的要求完成针对性探索和学习
 
-报告 `docs\reports\2026-3-12-use-shadcn-docs-nuxt.md` 同时还说明了如何完成针对性的探索和学习，请务必认真学习。
+报告 `docs\reports\26-0312-use-shadcn-docs-nuxt.md` 同时还说明了如何完成针对性的探索和学习，请务必认真学习。
 
 ## 不需要保留之前的写法
 
@@ -37,7 +37,7 @@
 
 ## 01 <!-- 暂时不考虑继续执行，疑似出现误区 --> 执行 `rebuild-vue-element-cui-nuxt-shadcn-docs` openspec 任务
 
-务必认真遵循 `docs\plans\2026-03-13-vue-element-cui-nuxt-shadcn-docs-rebuild-plan.md` 和 `openspec\changes\rebuild-vue-element-cui-nuxt-shadcn-docs` 内全部的规范。
+务必认真遵循 `docs\plans\26-0313-vue-element-cui-nuxt-shadcn-docs-rebuild-plan.md` 和 `openspec\changes\rebuild-vue-element-cui-nuxt-shadcn-docs` 内全部的规范。
 
 ## 02 <!-- 个人认定基本完成了对 shadcn-docs-nuxt 框架的转录 --> 阅读参考性质的 tailwind.css 和其他基于 shadcn-docs-nuxt
 
@@ -142,8 +142,8 @@
 
 1. openspec\changes\rebuild-vue-element-cui-nuxt-shadcn-docs 目录的实施规范。
 2. packages\vue-element-cui-nuxt\package.json ，即整个 `vue-element-cui-nuxt` 项目。
-3. docs\plans\2026-03-13-vue-element-cui-nuxt-shadcn-docs-rebuild-plan.md 实施计划。
-4. docs\reports\2026-3-12-use-shadcn-docs-nuxt.md 探索报告。
+3. docs\plans\26-0313-vue-element-cui-nuxt-shadcn-docs-rebuild-plan.md 实施计划。
+4. docs\reports\26-0312-use-shadcn-docs-nuxt.md 探索报告。
 
 我需要你根据本地的记忆，和历史的经验教训，编写一个跨项目的，通用的技能。用来实现快速给其他组件库或项目初始化一个基于 `shadcn-docs-nuxt` 的组件库文档。
 

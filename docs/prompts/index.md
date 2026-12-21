@@ -135,11 +135,11 @@ Vercel
 
 ---
 
-你在 D:\code\ruan-cat\eams-component-lib\docs\reports\2026-8-31-fix-shadcn-docs-nuxt 目录内编写报告，说明清楚你是怎么完成故障修复，以及你做了哪些 SSR 层面上的努力。你是怎么解决 vercel function 缺失模块的情况的？compatibilityDate 设置成 2024-09-19 有没有帮助？
+你在 D:\code\ruan-cat\eams-component-lib\docs\reports\26-0831-fix-shadcn-docs-nuxt 目录内编写报告，说明清楚你是怎么完成故障修复，以及你做了哪些 SSR 层面上的努力。你是怎么解决 vercel function 缺失模块的情况的？compatibilityDate 设置成 2024-09-19 有没有帮助？
 
 ---
 
-针对 `docs\reports\2026-8-31-fix-shadcn-docs-nuxt\2026-08-31-fix-shadcn-docs-nuxt.md` 报告，你最重要的修复就是这个吧，让 nitro 内联 entities 依赖。你之前不是也处理过很多这样的依赖么？按照全局技能 init-shadcn-docs-nuxt 的指导，不是应该避免这种精细化处理么？还是说你刚才的修改，你从来没有去看 init-shadcn-docs-nuxt 技能的指导么？这是你的失误么？
+针对 `docs\reports\26-0831-fix-shadcn-docs-nuxt\26-0831-fix-shadcn-docs-nuxt.md` 报告，你最重要的修复就是这个吧，让 nitro 内联 entities 依赖。你之前不是也处理过很多这样的依赖么？按照全局技能 init-shadcn-docs-nuxt 的指导，不是应该避免这种精细化处理么？还是说你刚才的修改，你从来没有去看 init-shadcn-docs-nuxt 技能的指导么？这是你的失误么？
 
 ```ts
 nitro: {
@@ -203,7 +203,7 @@ compatibilityDate: {
 3. h3 依赖必须是高版本的。不是低版本的。
 4. 先清空全部的 turbo 构建缓存和 node 依赖，重新安装依赖，确保本地运行 dev 和 preview 环境下，使用本机的谷歌浏览器均可以完成页面访问与使用。
 5. 对你全部的修改，使用 git-commit 技能，分门别类的完成提交。再触发部署的情况下，检查生产环境 https://vec.ruan-cat.com/ 是否能够继续在浏览器内完成访问并使用。
-6. 最后在 `docs\reports\2026-11-11-up` 目录内编写你的升级的具体举措，和遇到其他困难的解决方案，我在将在其他的项目内复用你的经验教训，一并解决其他项目出现的故障。
+6. 最后在 `docs\reports\26-1111-up` 目录内编写你的升级的具体举措，和遇到其他困难的解决方案，我在将在其他的项目内复用你的经验教训，一并解决其他项目出现的故障。
 
 ### 依赖与构建工件的删除
 
@@ -256,7 +256,7 @@ externals.inline 多版本包族 + overrides dedupe entities/source-map-js（闭
 optimizeDeps.exclude oxide（修 Vite8 dev hydration 卡死）
 pnpm-workspace.yaml 仅 packages + allowBuilds + 2 条 dedupe override（无脏钉版）
 
-1. 把你写的这一大堆核心的关键落地经验，都记录到 docs\reports\2026-11-11-up\ 目录内，适当的改写文档。
+1. 把你写的这一大堆核心的关键落地经验，都记录到 docs\reports\26-1111-up\ 目录内，适当的改写文档。
 2. 然后再 memorix 内做必要的，关键的经验教训落地。做好这个记忆存储。
 3. 需配置 VERCEL_TOKEN/VERCEL_ORG_ID/VERCEL_PROJECT_ID secrets 并暂停 Vercel Git 自动生产部署后手动触发。
    - 我现在授权你这样做。
@@ -283,13 +283,13 @@ pnpm-workspace.yaml 仅 packages + allowBuilds + 2 条 dedupe override（无脏�
 
 ---
 
-把你遇到的这个误区，及时的写到 docs\reports\2026-11-11-up\2026-11-11-nuxt4-dependency-upgrade.md 内；
+把你遇到的这个误区，及时的写到 docs\reports\26-1111-up\26-1111-nuxt4-dependency-upgrade.md 内；
 及时在 memorix 内，写清楚你做的这个误区。你出现了绕远路的误区，所以你有必要把这个关键的经验教训写到 memorix 内。
 
 ### 2026-11-12 整体更新迭代一次全局技能 init-shadcn-docs-nuxt
 
 我们本轮对话产生了非常多关键的经验教训，和可复用的经验。
-我要求你根据 `docs\reports\2026-11-11-up\2026-11-11-nuxt4-dependency-upgrade.md` 文档，本轮对话内涉及到的关键内容，和你遇到的各种各样的误区与经验教训，和你和存储到 memorix 内的记忆与决策，都给我在 init-shadcn-docs-nuxt 技能内落地。我们要升级好 init-shadcn-docs-nuxt 技能。
+我要求你根据 `docs\reports\26-1111-up\26-1111-nuxt4-dependency-upgrade.md` 文档，本轮对话内涉及到的关键内容，和你遇到的各种各样的误区与经验教训，和你和存储到 memorix 内的记忆与决策，都给我在 init-shadcn-docs-nuxt 技能内落地。我们要升级好 init-shadcn-docs-nuxt 技能。
 
 对于 monorepo 项目，这个全局 skills 修改、维护、重新发布、和下载的 `技能迭代任务`。你安排一个独立的子代理去独立完成，因为全局技能的迭代升级不属于本会话的核心任务，属于支线任务，所以按照以下严格的标准流程去做：
 
@@ -309,9 +309,9 @@ pnpm-workspace.yaml 仅 packages + allowBuilds + 2 条 dedupe override（无脏�
 
 ---
 
-面对现在的 externals.traceInclude，面对现在的本地与云端 vercel 依赖构建差异问题，你现在能结合过往 memorix 内的经验教训，给我一个你更新后的实战结论么？你打算该这么完成优雅的，免 hack 的依赖配置呢？你能直接更新 `docs\reports\2026-11-11-up\2026-11-11-nuxt4-dependency-upgrade.md` 报告么？
+面对现在的 externals.traceInclude，面对现在的本地与云端 vercel 依赖构建差异问题，你现在能结合过往 memorix 内的经验教训，给我一个你更新后的实战结论么？你打算该这么完成优雅的，免 hack 的依赖配置呢？你能直接更新 `docs\reports\26-1111-up\26-1111-nuxt4-dependency-upgrade.md` 报告么？
 针对 `externals.inline 多版本包族 + overrides dedupe entities/source-map-js（闭包 symlink 归零）` 这个关键的经验教训，你之前说的这个 `externals.traceInclude` 的解决方案是不是已经过时了，错误了？应对不了新的情况了？
-我们的 docs\reports\2026-11-11-up\2026-11-11-nuxt4-dependency-upgrade.md 是不是已经有成熟的解决方案了？
+我们的 docs\reports\26-1111-up\26-1111-nuxt4-dependency-upgrade.md 是不是已经有成熟的解决方案了？
 我们的 memorix 内是不是有正式的解决方案了？
 
 ### 2026-11-12 上午继续
@@ -367,7 +367,7 @@ D:\code\ruan-cat\shadcn-docs-nuxt-production-repro\apps\api\package.json 用的�
 		},
 ```
 
-你在 packages\vue-element-cui-nuxt\nuxt.config.ts 的这个处理方式，是不是又把问题兜回来了？是不是又回到单独处理依赖 hack 的情况了？难道我们 shadcn-docs-nuxt-production-repro 项目内部没有合适的经验教训和具体的实验结果么？还是说你这边没有认真去阅读 memorix 提供的经验教训呢？你在 `docs\reports\2026-11-11-up\2026-11-11-nuxt4-dependency-upgrade.md` 的文档是不是过时了？
+你在 packages\vue-element-cui-nuxt\nuxt.config.ts 的这个处理方式，是不是又把问题兜回来了？是不是又回到单独处理依赖 hack 的情况了？难道我们 shadcn-docs-nuxt-production-repro 项目内部没有合适的经验教训和具体的实验结果么？还是说你这边没有认真去阅读 memorix 提供的经验教训呢？你在 `docs\reports\26-1111-up\26-1111-nuxt4-dependency-upgrade.md` 的文档是不是过时了？
 
 ---
 
