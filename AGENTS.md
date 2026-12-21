@@ -10,7 +10,7 @@
 
 - 安装依赖 `pnpm install`，开发 `pnpm dev`，构建 `pnpm build`，文档构建 `pnpm build:docs`。
 - 测试 `pnpm test`，代码检查 `pnpm lint`，格式化 `pnpm format`。Vitest 用 `describe` 包 `test`，文件为 `*.test.ts`，放所属包的 `tests/` 或 `src/tests/`。
-- 发版以 [package.json](package.json) 的脚本为准，先用 `pnpm release:dry` 检查。生成更新日志或发版日志时，确认等级后用 `pnpm changeset:add --empty`，文件命名 `YYYY-MM-DD-英文短横线名.md`，YAML 记录包名和等级，正文用有序列表，major 写明破坏性变更。
+- 发版以 [package.json](package.json) 的脚本为准，先用 `pnpm release:dry` 检查。生成更新日志或发版日志时，确认等级后用 `pnpm changeset:add --empty`，文件命名 `YY-MMDD-英文短横线名.md`，YAML 记录包名和等级，正文用有序列表，major 写明破坏性变更。
 
 ## 保护范围
 
@@ -22,4 +22,4 @@
 
 - 后台项目接入 Iconify 时优先复用 `ReIcon`，选型见 [use-iconify](.agents/skills/use-iconify/SKILL.md)。
 - 已解决的问题见 [事故索引](docs/incidents/README.md)。新增案例使用全局 `record-bug-fix-memory` 技能，独立存档并更新索引。
-- OpenSpec 使用全局 `openspec` 技能，仓内不复制 `openspec-*`。受命编写的报告放 [docs/reports](docs/reports/)，文件名为 `YYYY-MM-DD-英文短横线名.md`，标题含日期，开头注明 Agent 与模型，日志代码块标记 `log`。
+- OpenSpec 使用全局 `openspec` 技能，仓内不复制 `openspec-*`。受命编写的报告放 [docs/reports](docs/reports/)，文件名为 `YY-MMDD-英文短横线名.md`，标题含日期，开头注明 Agent 与模型，日志代码块标记 `log`。
